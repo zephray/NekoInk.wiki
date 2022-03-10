@@ -10,28 +10,25 @@ The plan is to run the u-boot in the RAM, then write the u-boot image to the SPI
 
 After power-up, the PMIC resets the voltage value. The core supply voltage defaults to 1.275V, the DDR supply voltage defaults to 1.2V, and the SD card supply voltage defaults to 1.3V. The core voltage is okay, however, the remaining 2 are too low (below minimum spec.). These voltages should be set before preceding. There are 2 possible ways:
 
-## Use SPL
+## Use SPL to initialize PMIC (RECOMMENDED)
 
-In a normal boot, the SPL would set up the correct voltage. One method is to run the SPL to get the voltage set up correctly, reset the board, then run the u-boot from RAM. To do this:
+In a normal boot, the SPL would set up the correct voltage. It's possible and recommended to use the same procedure for USB boot:
 
 1. Enter the recovery mode by pressing the reset button while holding the recovery button
-2. Create two new files called run_spl.uuu:
+2. Create a new file called run_uboot.uuu:
 ```
-SDP: boot -f u-boot-with-spl.imx -nojump
-SDP: jump -f u-boot-with-spl.imx -ivt
-SDP: done
-```
-And run_uboot.uuu:
-```
-SDP: boot -f u-boot-dtb.imx -nojump
-SDP: jump -f u-boot-dtb.imx -ivt
-SDP: done
-```
-3. Boot the board with ```sudo uuu run_spl.uuu```
-4. Re-enter the recovery mode by pressing the reset button while holding the recovery button
-5. Boot the board with ```sudo uuu run_uboot.uuu```
+uuu_version 1.2.135
 
-## Use u-boot
+SDP: boot -f u-boot-with-spl.imx
+SDPV: write -f u-boot-with-spl.imx -addr 0x877eefc0
+SDPV: jump -ivt -addr 0x877fffc0
+SDPV: done
+```
+3. Boot the board with ```sudo uuu run_uboot.uuu```
+
+## Manually configure voltage
+
+This method is not recommended. However if for whatever reason you need to use this, proceed on.
 
 This method technically violates the specification: the idea is to run the u-boot with default voltage, knowing that DDR is running at only 1.2V instead of 1.35V. Then initialize the PMIC manually in the u-boot to get the correct voltage. Typically when only clocked at DDR3-800, memory should be stable enough to boot into u-boot. However, use this method at your own risk.
 
