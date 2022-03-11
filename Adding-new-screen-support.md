@@ -29,9 +29,7 @@ Here for example, to add support for ED103TC2. The first step is to determine th
 
 The ED103TC2 specifies a maximum clock frequency of 83.33MHz, so the maximum value could be used at EPDC side is 166MHz.
 
-Generally the process is to choose the lowest possible clock frequency that gives the target framerate, and fine tune the blanking to get the desired framerate. You could use this spreadsheet file to play with the numbers.
-
-The line time is now 530 clocks, multply by 85%, we could get a GDCLK_HP of 450. Entering these numbers into the driver and verify it works fine.
+Generally the process is to choose the lowest possible clock frequency that gives the target framerate, and fine tune the blanking to get the desired framerate. You could use this spreadsheet file to play with the numbers: https://github.com/zephray/NekoInk/blob/master/utils/epd_timing.ods
 
 If your screen uses an 8-bit interface, remember to update the spreadsheet. In the driver, also specify the bit width to 8-bit (looking for EPDC_TCE_CTRL_SDDO_WIDTH_16BIT, change that to 8BIT).
 
