@@ -49,7 +49,13 @@ If you are using some other linux distribution, refers to the distribution docum
 
 # Updating u-boot
 
-The screen model used by the kernel is passed in the kernel command line. This needs to be modified in u-boot. U-boot reads the cmdline from SPI Flash, and the easiest way of changing that is to go into the U-boot prompt:
+The screen model used by the kernel is passed in the kernel command line. This needs to be modified in u-boot. 
+
+When sideloading from USB, this could be simply changed in the uuu script.
+
+In a normal boot, U-boot reads the cmdline from SPI Flash, and the easiest way of changing that is to go into the U-boot prompt:
+
+Use ```setenv bootargs epdc video=mxcepdcfb:GDEW101C01,bpp=8``` to set new environment
 
 Use ```printenv``` to view the current variables.
 
