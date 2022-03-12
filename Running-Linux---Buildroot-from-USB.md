@@ -1,1 +1,0 @@
-Normally, the system boots from SD card. However during development, it might be desirable to load a minimum system over USB to run in the RAM. Here are the steps of doing so.
