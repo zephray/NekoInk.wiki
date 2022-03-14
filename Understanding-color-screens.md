@@ -1,10 +1,10 @@
 # Full color EPDs
 
-There are several different technologies that could be used to build full color EPDs. The 2 most common technologies are CFA-based and ACeP.
+There are several different technologies that could be used to build full color EPDs. The 2 most common technologies are CFA and ACeP.
 
 ## CFA
 
-CFA stands for color filter array, which is basically colored glass on top of the screen pixel. This is the technology used on most color LCDs. Eink Kaleido, Eink Triton and color DES are based on this technology. The main advantage is that it's relative simple to control, and the low level driving is the same with the greyscale panels. Thus it has the same level of refreshing time (100~200ms), and same level of greyscale (16 level translate to 16^3=4096 colors). The draw back is that the CFA filters out some light (due to its colored nature), the screen reflectivity is negatively affected by the CFA. The screen ends up being quite dark. Up to now, all color E-readers uses CFA-based display. NekoInk supports color DES screen, though it should also be able to support Kaleido and Triton with some minor software modifications.
+CFA stands for color filter array, which is basically colored glass/ film on top of the screen pixel. This is also the technology used on most color LCDs. Eink Kaleido, Eink Triton and color DES are based on this technology. The main advantage is that it's relative simple to control, and the low level driving is the same with the greyscale panels. Thus it has the same level of refreshing time (100~200ms), and same level of greyscale (16 level translate to 16^3=4096 colors). The draw back is that the CFA filters out some light (due to its colored nature), the screen reflectivity is negatively affected by the CFA. The screen ends up being quite dark. Up to now, all color E-readers uses CFA-based display. NekoInk supports color DES screen, though it should also be able to support Kaleido and Triton with some minor software modifications.
 
 ## ACeP
 
@@ -34,7 +34,7 @@ To get color, send only the color component that correspond to the pixel color.
 
 <img width="345" alt="PixelLayoutDiagonal" src="https://user-images.githubusercontent.com/5101637/157788466-4315fe59-e885-4f4c-9595-16d880013250.png">
 
-For example, for pixel 01, the pixel on the screen is red. Then only the red component from the frame buffer should be sent to the screen.
+For example, for pixel 01, the pixel on the screen is green. Then only the green component from the frame buffer should be sent to the screen.
 
 To get basic 4096 color image display, this is everything needed. However generally to improve image quality, few more steps are applied:
 
