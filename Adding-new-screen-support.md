@@ -43,7 +43,7 @@ Setting the timing to inappropriate values (too high or too low refresh rate, to
 
 The Eink/ DES screen needs an accompanying waveform file to work properly. Updating the kernel without supplying waveform file at all could cause irreversible damage to the screen. It's required to at least provide something for the kernel to use. To get started, simply rename the waveform file for GDEW101C01 to the model number of your screen and put in the target folder. The name should be like epdc_MODEL.fw.
 
-If you are using buildroot to run Linux from USB, put the file into target/output/lib/firmware/epdc folder.
+If you are using buildroot to run Linux from USB, put the file into target/output/lib/firmware/imx/epdc folder.
 
 If you are using some other linux distribution, refers to the distribution documentation about how to update the initrd.
 
