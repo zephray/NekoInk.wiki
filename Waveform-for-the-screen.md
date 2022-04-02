@@ -51,6 +51,6 @@ This means from greyscale level 6 to level 13, it needs to go through the follow
 
 # Building waveform
 
-Contact the screen vendor for the screen waveform. Or you might be able to modify based on the GDEW101C01 waveform provided.
+Contact the screen vendor for the screen waveform. Or you might be able to modify based on the GDEW101C01 waveform provided. Alternatively, NXP provided serveral waveforms in their demo package release. Some might work for your screen.
 
 To assemble the waveform from human readable format (iwf and csv) to binary fw file, use the mxc_wvfm_asm tool provided in the repo
